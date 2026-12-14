@@ -55,7 +55,8 @@ public class RitmaDbContext : DbContext
         modelBuilder.Entity<Appointment>()
             .HasIndex(a => a.PublicManageTokenHash)
             .IsUnique()
-            .HasFilter("[PublicManageTokenHash] IS NOT NULL");
+            .HasDatabaseName("IX_Appointments_PublicManageTokenHash")
+            .HasFilter("PublicManageTokenHash IS NOT NULL");
 
         modelBuilder.Entity<Customer>()
             .HasIndex(c => new { c.BusinessId, c.Phone });

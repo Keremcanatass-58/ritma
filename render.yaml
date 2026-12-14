@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ritma
+    runtime: docker
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: ConnectionStrings__DefaultConnection
+        value: Host=<SUPABASE_HOST>;Database=<SUPABASE_DB>;Username=<SUPABASE_USER>;Password=<SUPABASE_PASSWORD>;Port=5432;TrustServerCertificate=True
+      - key: Jwt__Key
+        value: <JWT_SECRET_KEY_MIN_32_CHARS>
+      - key: Jwt__Issuer
+        value: Ritma
+      - key: Jwt__Audience
+        value: Ritma
