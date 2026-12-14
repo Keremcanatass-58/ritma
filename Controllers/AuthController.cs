@@ -35,6 +35,17 @@ public class AuthController : ControllerBase
     [HttpPost("register-owner")]
     public async Task<IActionResult> RegisterOwner(RegisterOwnerDto dto)
     {
+        if (!ModelState.IsValid)
+        {
+            var errors = ModelState
+                .Where(x => x.Value.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+            return BadRequest(new { errors });
+        }
+
         var email = dto.Email.Trim().ToLowerInvariant();
 
         if (await _context.Users.AnyAsync(u => u.Email == email))
