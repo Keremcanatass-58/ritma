@@ -32,7 +32,6 @@ public class AuthController : ControllerBase
     }
 
     [AllowAnonymous]
-    [EnableRateLimiting("owner-registration")]
     [HttpPost("register-owner")]
     public async Task<IActionResult> RegisterOwner(RegisterOwnerDto dto)
     {
