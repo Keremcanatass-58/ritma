@@ -103,7 +103,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");
-app.UseDefaultFiles();
+
+    using var migrationScope = app.Services.CreateScope();
+    var migrationDbContext = migrationScope.ServiceProvider.GetRequiredService<RitmaDbContext>();
+    migrationDbContext.Database.Migrate();
+
+    app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
