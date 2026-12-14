@@ -1,0 +1,16 @@
+.git
+.gitignore
+*.user
+*.suo
+*.lock
+bin/
+obj/
+**/bin/
+**/obj/
+.vscode/
+.idea/
+*.log
+appsettings.development.json
+appsettings.Production.json
+docs/
+**/Migrations/
